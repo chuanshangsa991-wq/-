@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>32個ゲーム｜男爵とエメラルドテーブル</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg-deep: #07130f;
+  --bg-emerald: #102a22;
+  --panel-bg: linear-gradient(150deg, rgba(22, 42, 34, 0.96), rgba(9, 23, 18, 0.99));
+  --line: #3e6250;
+  --gold: #dfb967;
+  --gold-bright: #f5df9e;
+  --ink: #f5f1e6;
+  --muted: #b7c0b9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -10%, #214236 0%, transparent 50%),
+    radial-gradient(ellipse at 92% 65%, #112e24 0%, transparent 42%),
+    var(--bg-deep);
+}
+
+body.theme-crimson {
+  background:
+    radial-gradient(ellipse at 50% -10%, #451d26 0%, transparent 50%),
+    radial-gradient(ellipse at 92% 65%, #261017 0%, transparent 42%),
+    #12080b;
+}
+
+body.theme-sapphire {
+  background:
+    radial-gradient(ellipse at 50% -10%, #1b3452 0%, transparent 50%),
+    radial-gradient(ellipse at 92% 65%, #0e1e33 0%, transparent 42%),
+    #07101c;
+}
+
+.serif-title {
+  font-family: Georgia, "Times New Roman", "Noto Sans JP", serif;
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+body.theme-crimson .glass-panel {
+  background: linear-gradient(150deg, rgba(46, 20, 27, 0.96), rgba(22, 9, 13, 0.99));
+  border-color: #6d3644;
+}
+
+body.theme-sapphire .glass-panel {
+  background: linear-gradient(150deg, rgba(19, 39, 64, 0.96), rgba(9, 20, 35, 0.99));
+  border-color: #365a84;
+}
+
+.btn-gold {
+  color: #16202a;
+  background: linear-gradient(135deg, #f3da94, #c29944);
+  border: 1px solid #f7e4ac;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px rgba(255, 255, 255, 0.65);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-sub {
+  color: var(--ink);
+  background: linear-gradient(135deg, #274036, #192b24);
+  border: 1px solid #4d705e;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-sub:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-sub:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chip-card {
+  background: linear-gradient(155deg, #f5efe2, #dfd5c0);
+  color: #172238;
+  border: 1px solid #cbb67c;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 1px #ffffff;
+  position: relative;
+}
+
+.chip-card::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(162, 134, 68, 0.45);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* Range slider styled as emerald gold track */
+input[type="range"].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1b5e46, #d6b56d);
+  border: 1px solid #597c69;
+  outline: none;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c6, #d6b56d 65%, #9a7328);
+  border: 2px solid #23362d;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+input[type="range"].gold-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c6, #d6b56d 65%, #9a7328);
+  border: 2px solid #23362d;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+/* Emerald Poker Table & Block Animations */
+.felt-table {
+  position: relative;
+  min-height: 112px;
+  border: 4px solid #9e7437;
+  border-radius: 48% / 36%;
+  background: radial-gradient(ellipse at center, #28775d 0%, #14513f 72%, #0d3a30 100%);
+  box-shadow: inset 0 0 0 2px #d5b066, inset 0 6px 16px rgba(4, 22, 17, 0.72), 0 6px 14px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.felt-table::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(213, 176, 102, 0.45);
+  border-radius: 48% / 36%;
+  pointer-events: none;
+}
+
+.felt-table.min-two-alert {
+  box-shadow: inset 0 0 0 2px #f3c668, inset 0 0 22px rgba(245, 198, 92, 0.35), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.block-stack {
+  min-height: 62px;
+  display: flex;
+  align-content: flex-end;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 2px 4px 16px;
+  position: relative;
+}
+
+.block-piece {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #f6d98c, #b4782e);
+  border: 1px solid #ffebb8;
+  box-shadow: 0 2px 0 #6e431b, 0 2px 4px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(-34px) rotate(-10deg) scale(0.7);
+}
+
+.block-stack.baron-stack .block-piece {
+  background: linear-gradient(145deg, #8ce6c3, #1e7a5c);
+  border-color: #c8f9e6;
+  box-shadow: 0 2px 0 #0f4534, 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-sapphire .block-piece {
+  background: linear-gradient(145deg, #9ad0ff, #3876b8);
+  border-color: #dbeeff;
+}
+
+body.theme-crimson .block-piece {
+  background: linear-gradient(145deg, #ffad9e, #b8424d);
+  border-color: #ffe0da;
+}
+
+.block-piece.land {
+  animation: blockLand 0.36s cubic-bezier(0.18, 0.78, 0.25, 1.18) forwards;
+}
+
+@keyframes blockLand {
+  0% {
+    opacity: 0;
+    transform: translateY(-36px) rotate(-12deg) scale(0.68);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px) rotate(2deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+.baron-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.baron-cane {
+  position: absolute;
+  left: -4px;
+  top: 10px;
+  width: 4px;
+  height: 38px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #5d361b, #dfb967, #68401f);
+  transform: rotate(22deg);
+  transform-origin: 50% 90%;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+.baron-cane::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -4px;
+  width: 9px;
+  height: 7px;
+  border: 2px solid #e3be70;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.baron-avatar-wrap.tapping .baron-cane {
+  animation: caneTap 0.56s cubic-bezier(0.3, 0.7, 0.25, 1) 1;
+}
+
+.baron-avatar-wrap.tapping {
+  animation: baronTapBody 0.56s ease-out 1;
+}
+
+@keyframes caneTap {
+  0% { transform: rotate(22deg); }
+  34% { transform: rotate(-18deg); }
+  58% { transform: rotate(42deg); }
+  74% { transform: rotate(34deg); }
+  100% { transform: rotate(22deg); }
+}
+
+@keyframes baronTapBody {
+  0%, 100% { transform: translate(0, 0); }
+  48% { transform: translate(-2px, 2px); }
+  65% { transform: translate(1px, -1px); }
+}
+
+@keyframes pulseDots {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+
+.thinking-dot {
+  display: inline-block;
+  animation: pulseDots 1.1s infinite;
+}
+.thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body class="selection:bg-amber-300 selection:text-slate-900">
+
+<!-- Toast notification -->
+<div id="toastBox" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none" aria-live="polite"></div>
+
+<!-- Baron Guide Tutorial Modal -->
+<div id="tutorialModal" class="fixed inset-0 z-40 flex items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="glass-panel w-full max-w-md p-5 sm:p-6">
+    <div class="flex items-center justify-between text-xs tracking-widest text-amber-300 font-bold">
+      <span>男爵ガイド｜HOW TO PLAY</span>
+      <span id="tutStepLabel">STEP 1 / 5</span>
+    </div>
+    <h2 id="tutTitle" class="serif-title text-xl sm:text-2xl font-bold text-amber-100 mt-1">男爵とエメラルドテーブルへようこそ</h2>
+    <div class="mt-3 flex items-center gap-3 rounded-xl bg-emerald-950/80 border border-emerald-700/60 p-3">
+      <div id="tutArt" class="text-2xl sm:text-3xl select-none shrink-0" aria-hidden="true">🎩 🟨</div>
+      <div>
+        <div id="tutHeading" class="text-sm font-bold text-amber-300"></div>
+        <p id="tutBody" class="text-xs sm:text-sm text-stone-100 leading-relaxed mt-0.5"></p>
+      </div>
+    </div>
+    <div id="tutDots" class="flex justify-center gap-1.5 mt-4" aria-hidden="true"></div>
+    <div class="mt-5 flex items-center justify-between gap-2">
+      <button type="button" id="tutPrevBtn" class="btn-sub rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold">前へ</button>
+      <div class="flex gap-2">
+        <button type="button" id="tutSkipBtn" class="btn-sub rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold">閉じる</button>
+        <button type="button" id="tutNextBtn" class="btn-gold rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold">次へ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Collection / Achievements / Puzzle Modal -->
+<div id="subModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
+  <div class="glass-panel w-full max-w-2xl max-h-[88vh] flex flex-col p-4 sm:p-6">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-emerald-800/70">
+      <div>
+        <h2 id="subModalTitle" class="serif-title text-lg sm:text-xl font-bold text-amber-200"></h2>
+        <p id="subModalDesc" class="text-xs text-stone-300 mt-0.5"></p>
+      </div>
+      <button type="button" id="closeSubModal" class="btn-sub rounded-xl px-3 py-2 text-xs font-bold shrink-0">閉じる</button>
+    </div>
+    <div id="subModalBody" class="mt-3 overflow-y-auto pr-1 space-y-3 text-sm"></div>
+  </div>
+</div>
+
+<div class="mx-auto max-w-4xl px-3 py-3 sm:px-5 sm:py-5">
+  <!-- Compact Top Header & Status Bar -->
+  <header class="glass-panel px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-[10px] font-extrabold tracking-[0.22em] text-amber-300 uppercase">THE EMERALD TABLE</span>
+        <span id="equippedTitleBadge" class="rounded-full bg-amber-400/15 border border-amber-400/50 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">称号：テーブルの挑戦者</span>
+      </div>
+      <h1 class="serif-title text-xl sm:text-2xl font-bold text-amber-50 leading-tight mt-0.5">32個ゲーム｜男爵とエメラルドテーブル</h1>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap">
+      <div class="rounded-xl bg-emerald-950/90 border border-amber-400/40 px-3 py-1.5 text-right" title="獲得したエメラルドチップ（減りません）">
+        <div class="text-[10px] text-amber-200/80 leading-none">エメラルドチップ</div>
+        <div id="chipBalance" class="text-sm sm:text-base font-extrabold text-amber-300 tabular-nums mt-0.5">0 💎</div>
+      </div>
+      <button type="button" id="openGuideBtn" class="btn-sub rounded-xl px-3 py-2 text-xs font-bold">男爵ガイド</button>
+      <button type="button" id="soundBtn" class="btn-sub rounded-xl px-3 py-2 text-xs font-bold" aria-pressed="true">🔊 効果音</button>
+      <button type="button" id="bgmBtn" class="btn-sub rounded-xl px-3 py-2 text-xs font-bold" aria-pressed="true">🎷 BGM</button>
+    </div>
+  </header>
+
+  <!-- Setup Panel -->
+  <section id="setupSection" class="glass-panel mt-3 p-4 sm:p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-amber-200">対戦・挑戦メニュー</h2>
+        <p id="achRateSummary" class="text-xs text-stone-300">実績達成率：0 / 12（0%）｜通算勝利：0勝</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="openPuzzleBtn" class="btn-sub rounded-xl px-3 py-2 text-xs font-bold">🧩 詰め32個パズル（19問）</button>
+        <button type="button" id="openAchBtn" class="btn-sub rounded-xl px-3 py-2 text-xs font-bold">🏆 実績・称号</button>
+        <button type="button" id="openShopBtn" class="btn-sub rounded-xl px-3 py-2 text-xs font-bold">💎 チップ交換所</button>
+      </div>
+    </div>
+
+    <!-- Mode Selection -->
+    <div>
+      <div class="text-xs font-bold text-amber-200/90 mb-2">1. モードを選択</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" data-mode="cpu" class="mode-btn btn-gold rounded-xl p-3 text-left">
+          <div class="text-xs sm:text-sm font-extrabold">男爵と対戦</div>
+          <div class="text-[11px] opacity-85 mt-0.5">1本勝負で男爵に挑む</div>
+        </button>
+        <button type="button" data-mode="human" class="mode-btn btn-sub rounded-xl p-3 text-left">
+          <div class="text-xs sm:text-sm font-extrabold">2人対戦</div>
+          <div class="text-[11px] text-stone-300 mt-0.5">同じ端末で交互に入力</div>
+        </button>
+        <button type="button" data-mode="survival" class="mode-btn btn-sub rounded-xl p-3 text-left">
+          <div class="text-xs sm:text-sm font-extrabold">サバイバル連戦</div>
+          <div class="text-[11px] text-stone-300 mt-0.5">連勝を重ねて限界突破</div>
+        </button>
+        <button type="button" data-mode="boss" class="mode-btn btn-sub rounded-xl p-3 text-left">
+          <div class="text-xs sm:text-sm font-extrabold">ボスラッシュ</div>
+          <div class="text-[11px] text-stone-300 mt-0.5">4人の男爵と連続対決</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Difficulty Selection -->
+    <div id="difficultyBlock">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-bold text-amber-200/90">2. 男爵の難易度</span>
+        <span id="difficultyNote" class="text-xs text-stone-300">中級：最低提出数を中心に、時折大きめの数も選びます。</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-diff="easy" class="diff-btn btn-sub rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold">初級</button>
+        <button type="button" data-diff="normal" class="diff-btn btn-gold rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold">中級</button>
+        <button type="button" data-diff="hard" class="diff-btn btn-sub rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold">上級</button>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+      <div id="modeSubInfo" class="text-xs text-amber-100/90 bg-emerald-950/70 border border-emerald-700/50 rounded-xl px-3 py-2 flex-1">
+        エメラルドテーブルで男爵と一騎打ち。合計32個のブロックを巡る読み合いです。
+      </div>
+      <button type="button" id="startBtn" class="btn-gold rounded-xl px-6 py-3 text-sm font-extrabold shrink-0">対局を開始する</button>
+    </div>
+  </section>
+
+  <!-- Compact 1-Screen Game Workspace -->
+  <section id="gameSection" class="hidden mt-3 space-y-2.5">
+    <!-- Top Compact HUD: Turn, Pile, Minimum, Stocks -->
+    <div class="glass-panel p-2.5 sm:p-3">
+      <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 items-center">
+        <div class="rounded-xl bg-emerald-950/85 border border-emerald-700/60 px-2.5 py-1.5 text-center">
+          <div class="text-[10px] text-stone-300">ターン</div>
+          <div id="hudTurn" class="serif-title text-lg sm:text-xl font-bold text-amber-300 tabular-nums">1</div>
+        </div>
+        <div class="rounded-xl bg-emerald-950/85 border border-emerald-700/60 px-2.5 py-1.5 text-center">
+          <div class="text-[10px] text-stone-300">捨て山</div>
+          <div id="hudPile" class="serif-title text-lg sm:text-xl font-bold text-amber-300 tabular-nums">0</div>
+        </div>
+        <div id="minCard" class="rounded-xl bg-emerald-950/85 border border-emerald-700/60 px-2.5 py-1.5 text-center">
+          <div class="text-[10px] text-stone-300">最低提出数</div>
+          <div id="hudMin" class="serif-title text-lg sm:text-xl font-bold text-amber-200 tabular-nums">1</div>
+        </div>
+        <div class="chip-card px-3 py-1.5 text-center">
+          <div class="text-[10px] font-bold text-slate-600">あなた（A）</div>
+          <div id="hudStockA" class="serif-title text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">16</div>
+        </div>
+        <div class="chip-card col-span-2 sm:col-span-1 px-3 py-1.5 text-center">
+          <div id="hudOppLabel" class="text-[10px] font-bold text-slate-600">男爵（B）</div>
+          <div id="hudStockB" class="serif-title text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">16</div>
+        </div>
+      </div>
+
+      <!-- Baron Mood & Dialogue Bar -->
+      <div id="baronStatusRow" class="mt-2.5 flex items-center gap-2.5 rounded-xl bg-emerald-950/75 border border-emerald-700/50 px-3 py-2">
+        <div id="baronAvatarBox" class="baron-avatar-wrap shrink-0" aria-hidden="true">
+          <span class="baron-cane"></span>
+          <div id="baronPortrait" class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 border-2 border-amber-200 flex items-center justify-center text-xl shadow">🎩</div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <span id="baronNameRole" class="text-xs font-extrabold text-amber-300">男爵・余裕の笑み</span>
+            <span id="stageBadge" class="text-[10px] font-bold text-emerald-200 bg-emerald-800/70 px-2 py-0.5 rounded-full">通常対局</span>
+          </div>
+          <p id="baronSpeech" class="text-xs sm:text-sm text-stone-100 leading-snug mt-0.5">「ふふ、エメラルドテーブルへようこそ。32個の駆け引きを楽しもうか。」</p>
+        </div>
+      </div>
+
+      <!-- Emerald Table Scene -->
+      <div class="mt-2.5 felt-table px-3 py-2" id="emeraldFelt">
+        <div class="flex items-center justify-between text-[10px] tracking-widest text-amber-200/85 px-1">
+          <span id="tableLeftTag">PLAYER A</span>
+          <span>EMERALD TABLE</span>
+          <span id="tableRightTag">THE BARON</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-1">
+          <div id="stackA" class="block-stack" aria-label="プレイヤーAの提出ブロック"></div>
+          <div id="stackB" class="block-stack baron-stack" aria-label="男爵の提出ブロック"></div>
+        </div>
+        <div id="tableCaption" class="text-center text-[11px] font-semibold text-amber-100/95 mt-0.5">提出する個数を選び、テーブルへ出しましょう。</div>
+      </div>
+    </div>
+
+    <!-- Action Area: Choice / Pass / Thinking / Reveal / End -->
+    <div id="choiceCard" class="glass-panel p-3.5 sm:p-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="choiceHeading" class="text-sm sm:text-base font-extrabold text-amber-200">あなたの提出数</h2>
+        <span id="choiceConstraintText" class="text-xs text-stone-300">最低 1個 〜 最大 16個</span>
+      </div>
+
+      <div class="mt-2.5 flex items-center gap-3">
+        <button type="button" id="stepMinusBtn" class="btn-sub rounded-xl w-10 h-10 text-base font-extrabold shrink-0" aria-label="1個減らす">－</button>
+        <input type="range" id="amountSlider" class="gold-slider flex-1" min="1" max="16" value="1" aria-label="提出する個数">
+        <button type="button" id="stepPlusBtn" class="btn-sub rounded-xl w-10 h-10 text-base font-extrabold shrink-0" aria-label="1個増やす">＋</button>
+        <div class="w-16 text-center rounded-xl bg-emerald-950/90 border border-amber-400/50 py-1.5 shrink-0">
+          <span id="amountReadout" class="serif-title text-xl font-extrabold text-amber-300 tabular-nums">1</span>
+          <span class="text-[10px] text-stone-300">個</span>
+        </div>
+      </div>
+
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="presetMinBtn" class="btn-sub rounded-lg px-2.5 py-1.5 text-xs font-bold">最小数</button>
+          <button type="button" id="presetHalfBtn" class="btn-sub rounded-lg px-2.5 py-1.5 text-xs font-bold">半分</button>
+          <button type="button" id="presetMaxBtn" class="btn-sub rounded-lg px-2.5 py-1.5 text-xs font-bold">最大数</button>
+        </div>
+        <div id="previewAfterText" class="text-xs text-stone-300">提出後：あなた 15個 / 捨て山 +1</div>
+      </div>
+
+      <button type="button" id="submitChoiceBtn" class="btn-gold mt-3 w-full rounded-xl py-3 text-sm font-extrabold">この個数で提出する（Enter）</button>
+      <p class="mt-1.5 text-[11px] text-stone-400 text-center">ショートカット：←/→で±1、数字キー(1〜9/0)で入力、Enterで提出</p>
+    </div>
+
+    <!-- Pass Device Card for 2-Player -->
+    <div id="passCard" class="hidden glass-panel p-5 text-center space-y-3">
+      <div class="text-xs font-bold tracking-widest text-amber-300">PRIVACY COVER</div>
+      <h2 id="passHeading" class="serif-title text-xl font-bold text-amber-100">プレイヤーBに端末を渡してください</h2>
+      <p class="text-xs sm:text-sm text-stone-300">提出数は伏せられています。準備ができたら次へ進んでください。</p>
+      <button type="button" id="passNextBtn" class="btn-gold rounded-xl px-6 py-3 text-sm font-extrabold">Bの提出を選ぶ（Space）</button>
+    </div>
+
+    <!-- Baron Thinking Card -->
+    <div id="thinkingCard" class="hidden glass-panel p-4 text-center space-y-2">
+      <div class="text-sm font-extrabold text-amber-300">
+        男爵が思考中<span class="thinking-dot">.</span><span class="thinking-dot">.</span><span class="thinking-dot">.</span>
+      </div>
+      <p id="thinkingSubText" class="text-xs text-stone-300">エメラルドの盤面を静かに読み解いています。</p>
+      <button type="button" id="skipThinkingBtn" class="btn-sub rounded-lg px-3 py-1.5 text-xs font-bold">すぐ公開する</button>
+    </div>
+
+    <!-- Reveal Card -->
+    <div id="revealCard" class="hidden glass-panel p-4 space-y-3">
+      <div class="text-center">
+        <h2 class="serif-title text-lg font-bold text-amber-200">両者の提出が公開されました</h2>
+        <p id="revealCompareNote" class="text-xs text-stone-300 mt-0.5"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl bg-emerald-950/85 border border-emerald-700/70 p-3 text-center">
+          <div class="text-xs text-stone-300">あなた（A）の提出</div>
+          <div id="revealValA" class="serif-title text-2xl sm:text-3xl font-extrabold text-amber-300 tabular-nums mt-1">0個</div>
+        </div>
+        <div class="rounded-xl bg-emerald-950/85 border border-emerald-700/70 p-3 text-center">
+          <div id="revealLabelB" class="text-xs text-stone-300">男爵（B）の提出</div>
+          <div id="revealValB" class="serif-title text-2xl sm:text-3xl font-extrabold text-emerald-300 tabular-nums mt-1">0個</div>
+        </div>
+      </div>
+      <button type="button" id="resolveTurnBtn" class="btn-gold w-full rounded-xl py-3 text-sm font-extrabold">ターンを処理する（Enter / Space）</button>
+    </div>
+
+    <!-- End Card -->
+    <div id="endCard" class="hidden glass-panel p-4 sm:p-5 space-y-3">
+      <div id="endBanner" class="rounded-2xl p-4 text-center border">
+        <div id="endOutcomeTitle" class="serif-title text-2xl sm:text-3xl font-extrabold"></div>
+        <p id="endOutcomeReason" class="text-xs sm:text-sm mt-1 opacity-95"></p>
+        <div id="endRewardBadge" class="mt-2 inline-block rounded-full bg-black/35 px-3 py-1 text-xs font-bold text-amber-200"></div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="nextStageOrAgainBtn" class="btn-gold flex-1 rounded-xl py-3 px-4 text-sm font-extrabold">もう一度遊ぶ</button>
+        <button type="button" id="copyResultBtn" class="btn-sub rounded-xl py-3 px-4 text-xs sm:text-sm font-bold">📋 結果をコピー</button>
+        <button type="button" id="backMenuBtn" class="btn-sub rounded-xl py-3 px-4 text-xs sm:text-sm font-bold">メニューへ</button>
+      </div>
+    </div>
+
+    <!-- Compact Turn History -->
+    <div class="glass-panel p-3 sm:p-4">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h2 class="text-xs sm:text-sm font-extrabold text-amber-200">ターン履歴</h2>
+        <span id="historyCountLabel" class="text-[11px] text-stone-400">0ターン</span>
+      </div>
+      <div id="historyList" class="max-h-40 overflow-y-auto space-y-1.5 pr-1 text-xs">
+        <p class="text-stone-400">まだ履歴はありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concise Rules Reference -->
+  <section class="glass-panel mt-3 p-3.5 sm:p-4">
+    <h2 class="text-xs font-extrabold tracking-wider text-amber-300 uppercase">ルール概要（全32個・各16個スタート）</h2>
+    <p class="text-xs text-stone-300 leading-relaxed mt-1">
+      捨て山が0〜19個なら最低1個、20個以上なら最低2個を提出します。提出数が多い側は「相手の提出分を受け取り、自分の提出分を捨て山へ」、同数の場合は「両者の提出分を捨て山へ」送ります。処理後、所持数が0個または現在の最低提出数未満のプレイヤーが敗北（同時なら引き分け）です。
+    </p>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "emerald32_baron_save_v1";
+
+  const ACHIEVEMENTS = [
+    { id: "first_win", title: "初勝利の喝采", desc: "男爵または対戦相手を初めて破る。", reward: 15, hint: "どれか1戦に勝利しよう" },
+    { id: "three_wins", title: "卓上の常連", desc: "通算3勝を達成する。", reward: 20, hint: "通算3勝に到達する" },
+    { id: "ten_wins", title: "エメラルドの寵児", desc: "通算10勝を達成する。", reward: 40, hint: "通算10勝に到達する" },
+    { id: "hard_win", title: "上級の壁を越えて", desc: "難易度「上級」の男爵に勝利する。", reward: 35, hint: "上級モードで男爵に勝つ" },
+    { id: "no_loss_stock", title: "無傷の支配", desc: "一度も相手にブロックを奪われずに勝利する。", reward: 30, hint: "相手より多く出したターンで負けず完勝する" },
+    { id: "no_draw_win", title: "白黒はっきり", desc: "同数が一度も発生しない試合で勝利する。", reward: 20, hint: "同数なしで勝利する" },
+    { id: "comeback_win", title: "崖っぷちの大逆転", desc: "残り所持数2個以下になったターンがある試合で勝利する。", reward: 35, hint: "所持数2個以下から逆転勝ちする" },
+    { id: "pile_25", title: "捨て山の高波", desc: "1試合中に捨て山を25個以上に到達させる。", reward: 25, hint: "捨て山25個以上を作る" },
+    { id: "survival_3", title: "連戦の生存者", desc: "サバイバル連戦で3連勝を達成する。", reward: 30, hint: "サバイバルで3連勝する" },
+    { id: "boss_clear", title: "四貴族制覇", desc: "ボスラッシュモードを最後まで勝ち抜く。", reward: 50, hint: "ボスラッシュの全ステージをクリアする" },
+    { id: "puzzle_5", title: "詰め32個の探究者", desc: "詰め32個パズルを5問クリアする。", reward: 25, hint: "パズルを5問解く" },
+    { id: "puzzle_all", title: "完全なる読み切り", desc: "詰め32個パズル全19問をクリアする。", reward: 75, hint: "全19問をクリアする" }
+  ];
+
+  const SHOP_ITEMS = [
+    { id: "title_challenger", kind: "title", label: "テーブルの挑戦者", cost: 0, desc: "初期装備の称号。" },
+    { id: "title_strategist", kind: "title", label: "冷徹なる算段師", cost: 25, desc: "冷静に数字を読む者に贈られる称号。" },
+    { id: "title_baron_rival", kind: "title", label: "男爵の好敵手", cost: 50, desc: "男爵に実力を認められた証。" },
+    { id: "title_emerald_lord", kind: "title", label: "エメラルドの支配者", cost: 90, desc: "盤面を掌握する最高位の称号。" },
+    { id: "theme_emerald", kind: "theme", themeKey: "emerald", label: "エメラルドサロン（標準）", cost: 0, desc: "深い緑と金の落ち着いた標準テーブル。" },
+    { id: "theme_crimson", kind: "theme", themeKey: "crimson", label: "クリムゾンベルベット", cost: 35, desc: "深紅のベルベットが映える情熱の卓。" },
+    { id: "theme_sapphire", kind: "theme", themeKey: "sapphire", label: "ミッドナイトサファイア", cost: 45, desc: "静謐な夜空のような青のテーブル。" },
+    { id: "quote_pack_1", kind: "quote", label: "男爵の秘密の口癖集", cost: 30, desc: "対局中に男爵の特別な一言が出やすくなる。" }
+  ];
+
+  const BOSS_STAGES = [
+    { name: "男爵（見習い・軽妙）", diff: "easy", mood: "軽妙な笑み", speech: "「まずは手合わせといこうか。紳士の礼儀は忘れないさ。」" },
+    { name: "男爵（本流・計算）", diff: "normal", mood: "冷静な視線", speech: "「捨て山の数と残り数……すべてが繋がっているのだよ。」" },
+    { name: "男爵（策略家・鋭眼）", diff: "hard", mood: "鋭い眼差し", speech: "「君の次の一手、この男爵の目からは逃れられんよ。」" },
+    { name: "男爵（大公爵格・極限）", diff: "hard", mood: "威厳の微笑", speech: "「ここまで来たか。最後の卓で真の勝者を決めよう！」" }
+  ];
+
+  const PUZZLES = [
+    { title: "第1問：初手の余裕", stockA: 16, stockB: 16, pile: 0, bestMin: 1, bestMax: 8, hint: "序盤は最低1個から。大きすぎる数を急いで出す必要はありません。", explain: "捨て山0個（最低1個）の序盤は、1〜8個程度の無理のない数で様子を見るのが基本です。" },
+    { title: "第2問：19個の境界線", stockA: 10, stockB: 9, pile: 19, bestMin: 1, bestMax: 5, hint: "捨て山が19個！次のターンで最低提出数が2になります。", explain: "捨て山19個の局面では、1〜5個程度で相手との差を管理しつつ、最低提出数2への移行を見据えます。" },
+    { title: "第3問：2個縛りの突破", stockA: 8, stockB: 6, pile: 22, bestMin: 2, bestMax: 6, hint: "捨て山が22個なので最低提出数は2個です。相手の残り6個を意識しましょう。", explain: "最低2個が必要な場面。相手が最大6個までしか出せないため、3〜6個で押し切る選択肢が有力です。" },
+    { title: "第4問：残り2個のピンチ", stockA: 2, stockB: 7, pile: 12, bestMin: 1, bestMax: 2, hint: "あなたの所持数は2個。相手より多く出すと相手の手数を受け取ってしまいます！", explain: "自分が2個しか持っていない時、相手より多く出すと相手の提出分（最大7個）を受け取り、次の最低数や手数管理で崩れやすくなります。1個で耐えるのが定石です。" },
+    { title: "第5問：同数狙いの攻防", stockA: 5, stockB: 5, pile: 18, bestMin: 1, bestMax: 5, hint: "お互い5個で捨て山18個。捨て山を増やせば最低2個になります。", explain: "同数になれば両者の提出分が捨て山へ行き、一気に20個（最低2個）へ近づきます。2〜4個が読み合いの中心です。" },
+    { title: "第6問：相手の少数を突く", stockA: 12, stockB: 3, pile: 10, bestMin: 1, bestMax: 6, hint: "相手の所持数はわずか3個！", explain: "相手の最大提出数は3個。4〜6個を出せば相手より多く出せる可能性が高く、主導権を握れます。" },
+    { title: "第7問：捨て山20の壁手前", stockA: 9, stockB: 8, pile: 19, bestMin: 1, bestMax: 4, hint: "あと1個以上捨て山に入れば最低提出数が2になります。", explain: "1〜4個の範囲でバランス良く立ち回り、無理な大勝負を避けるのが堅実です。" },
+    { title: "第8問：終盤の1個生存", stockA: 1, stockB: 4, pile: 8, bestMin: 1, bestMax: 1, hint: "出せるのは1個だけ。捨て山が20未満なので生き残れます！", explain: "捨て山8個（最低1個）なら1個提出が可能。まずは生き残り、次の展開を待ちましょう。" },
+    { title: "第9問：20個超えの慎重策", stockA: 7, stockB: 7, pile: 24, bestMin: 2, bestMax: 5, hint: "最低2個が必要。7個全部出すと一気に減るので注意！", explain: "7個出し切ると残り0個で即敗北になります。2〜5個で様子を見るのが安全です。" },
+    { title: "第10問：差を広げる一撃", stockA: 14, stockB: 5, pile: 6, bestMin: 1, bestMax: 7, hint: "所持数に余裕があります。相手の5個を上回る手を考えましょう。", explain: "相手は最大5個までしか出せないため、6〜7個を出せば確実に相手を上回れます。" },
+    { title: "第11問：拮抗の中盤戦", stockA: 11, stockB: 11, pile: 10, bestMin: 1, bestMax: 6, hint: "完全な互角（11対11）。極端な手より中庸な手が機能しやすいです。", explain: "互角の盤面では2〜6個あたりの柔軟な提出が相手の裏をかきやすくなります。" },
+    { title: "第12問：捨て山28個の高難度", stockA: 6, stockB: 5, pile: 28, bestMin: 2, bestMax: 4, hint: "捨て山28個（最低2個）。残り6個を大切に使いましょう。", explain: "2〜4個で相手との差を慎重に詰めるのが有効です。" },
+    { title: "第13問：同数で相手を追い詰める", stockA: 4, stockB: 2, pile: 18, bestMin: 1, bestMax: 2, hint: "相手は2個しか持っていません。2個を出せば同数になる可能性があります。", explain: "相手が最大2個しか出せない状況で2個を出すと、同数になって捨て山を22個へ押し上げられます。" },
+    { title: "第14問：守り抜く3個", stockA: 3, stockB: 10, pile: 15, bestMin: 1, bestMax: 3, hint: "相手は10個持っています。大きく出ると受け取るリスクも大きくなります。", explain: "1〜2個で低く構え、相手の出方を見るのが安全です。" },
+    { title: "第15問：捨て山17個からの加速", stockA: 9, stockB: 6, pile: 17, bestMin: 1, bestMax: 5, hint: "あと3個で捨て山20個！", explain: "2〜5個で主導権を取りつつ、最低提出数2の変化に備えましょう。" },
+    { title: "第16問：残り4個の勝負所", stockA: 4, stockB: 4, pile: 20, bestMin: 2, bestMax: 3, hint: "最低2個、所持数4個。2個か3個かが分かれ目です。", explain: "4個のうち2〜3個を出すことで、次の最低2個を確実に満たせる余力を残せます。" },
+    { title: "第17問：大差リードの締め", stockA: 15, stockB: 2, pile: 14, bestMin: 1, bestMax: 3, hint: "相手は2個しかありません。無理に大きく出す必要はありません。", explain: "相手が2個しか持っていないため、3個出せば確実に上回れます。" },
+    { title: "第18問：捨て山21個の駆け引き", stockA: 8, stockB: 9, pile: 21, bestMin: 2, bestMax: 5, hint: "わずかに相手が多い状況。最低2個から組み立てましょう。", explain: "2〜5個で相手の出方を読みながら差を詰めるのが有効です。" },
+    { title: "第19問：最終試練の盤面", stockA: 6, stockB: 6, pile: 20, bestMin: 2, bestMax: 4, hint: "互角の6個対6個、捨て山ちょうど20個！", explain: "最低2個が必要な緊迫の局面。2〜4個で次の一手の余力を残すのが鍵です。" }
+  ];
+
+  const TUTORIAL_STEPS = [
+    { heading: "合計32個のブロック", body: "あなたと男爵はそれぞれ16個ずつブロックを持ってスタートします。捨て山は0個から始まります。", art: "🎩 🟨🟦" },
+    { heading: "最低提出数のルール", body: "捨て山が0〜19個なら最低1個、20個以上なら最低2個を提出します。提出後、0個または最低提出数未満になると敗北です。", art: "⚖️ 1→2" },
+    { heading: "多い側が受け取る", body: "提出数が多い側は「自分の提出分を捨て山へ」送り、「相手の提出分を受け取り」ます。少ない側は自分の提出分だけ減ります。", art: "📈 ⇄ 📉" },
+    { heading: "同数は両方捨て山へ", body: "両者の提出数が同じときは、お互いの提出分がそのまま捨て山に加わります。同時に敗北条件を満たすと引き分けです。", art: "🤝 🗑️" },
+    { heading: "チップと実績を集めよう", body: "勝利や実績達成でエメラルドチップを獲得できます。称号やテーブルテーマを解放して、男爵との勝負を楽しみましょう。", art: "💎 🏆" }
+  ];
+
+  function loadProfile() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          chips: Number.isFinite(parsed.chips) ? parsed.chips : 0,
+          wins: Number.isFinite(parsed.wins) ? parsed.wins : 0,
+          losses: Number.isFinite(parsed.losses) ? parsed.losses : 0,
+          draws: Number.isFinite(parsed.draws) ? parsed.draws : 0,
+          streak: Number.isFinite(parsed.streak) ? parsed.streak : 0,
+          achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
+          unlockedShop: Array.isArray(parsed.unlockedShop) ? parsed.unlockedShop : ["title_challenger", "theme_emerald"],
+          equippedTitle: typeof parsed.equippedTitle === "string" ? parsed.equippedTitle : "テーブルの挑戦者",
+          theme: typeof parsed.theme === "string" ? parsed.theme : "emerald",
+          solvedPuzzles: Array.isArray(parsed.solvedPuzzles) ? parsed.solvedPuzzles : [],
+          soundOn: parsed.soundOn !== false,
+          bgmOn: parsed.bgmOn !== false
+        };
+      }
+    } catch (_) {}
+    return {
+      chips: 0,
+      wins: 0,
+      losses: 0,
+      draws: 0,
+      streak: 0,
+      achievements: [],
+      unlockedShop: ["title_challenger", "theme_emerald"],
+      equippedTitle: "テーブルの挑戦者",
+      theme: "emerald",
+      solvedPuzzles: [],
+      soundOn: true,
+      bgmOn: true
+    };
+  }
+
+  let profile = loadProfile();
+  function saveProfile() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    } catch (_) {}
+  }
+
+  // Audio engine (Web Audio API, no external files)
+  let audioCtx = null;
+  let bgmTimer = null;
+  let bgmStep = 0;
+
+  function ensureAudio() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, dur, type = "sine", vol = 0.04, delay = 0) {
+    if (!profile.soundOn) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t = ctx.currentTime + delay;
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    } catch (_) {}
+  }
+
+  function playSfx(kind) {
+    if (!profile.soundOn) return;
+    if (kind === "click") playTone(580, 0.05, "triangle", 0.025);
+    else if (kind === "land") {
+      playTone(190, 0.08, "triangle", 0.045);
+      playTone(120, 0.07, "sine", 0.02, 0.02);
+    } else if (kind === "cane") {
+      playTone(110, 0.13, "triangle", 0.065);
+      playTone(250, 0.06, "sine", 0.02, 0.03);
+    } else if (kind === "win") {
+      playTone(523.25, 0.16, "sine", 0.045, 0);
+      playTone(659.25, 0.18, "sine", 0.045, 0.12);
+      playTone(783.99, 0.28, "sine", 0.05, 0.24);
+    } else if (kind === "lose") {
+      playTone(329.63, 0.2, "triangle", 0.04, 0);
+      playTone(246.94, 0.28, "triangle", 0.04, 0.16);
+    } else if (kind === "draw") {
+      playTone(440, 0.16, "sine", 0.03, 0);
+      playTone(440, 0.16, "sine", 0.03, 0.2);
+    }
+  }
+
+  const chords = [
+    [146.83, 174.61, 220.0, 261.63],
+    [110.0, 130.81, 164.81, 196.0],
+    [130.81, 155.56, 196.0, 233.08],
+    [98.0, 123.47, 146.83, 185.0]
+  ];
+
+  function scheduleBgmBar() {
+    if (!profile.bgmOn) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const start = ctx.currentTime + 0.06;
+      const chord = chords[bgmStep % chords.length];
+      chord.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, start + i * 0.02);
+        filter.type = "lowpass";
+        filter.frequency.value = 1150;
+        gain.gain.setValueAtTime(0.0001, start + i * 0.02);
+        gain.gain.linearRampToValueAtTime(0.008, start + i * 0.02 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.5);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start + i * 0.02);
+        osc.stop(start + 2.55);
+      });
+      bgmStep++;
+      bgmTimer = setTimeout(scheduleBgmBar, 3000);
+    } catch (_) {}
+  }
+
+  function startBgm() {
+    if (!profile.bgmOn || bgmTimer) return;
+    scheduleBgmBar();
+  }
+
+  function stopBgm() {
+    if (bgmTimer) {
+      clearTimeout(bgmTimer);
+      bgmTimer = null;
+    }
+  }
+
+  function showToast(msg) {
+    const box = document.getElementById("toastBox");
+    if (!box) return;
+    const el = document.createElement("div");
+    el.className = "rounded-xl bg-emerald-950/95 border border-amber-400/70 px-3.5 py-2.5 text-xs font-bold text-amber-100 shadow-lg";
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => {
+      el.remove();
+    }, 3200);
+  }
+
+  function applyTheme() {
+    document.body.classList.remove("theme-crimson", "theme-sapphire");
+    if (profile.theme === "crimson") document.body.classList.add("theme-crimson");
+    else if (profile.theme === "sapphire") document.body.classList.add("theme-sapphire");
+  }
+
+  function minSubmission(pile) {
+    return pile >= 20 ? 2 : 1;
+  }
+
+  function nextStocksAndPile(stocks, pile, a, b) {
+    const next = [stocks[0], stocks[1]];
+    let nextPile = pile;
+    if (a > b) {
+      next[0] = next[0] - a + b;
+      next[1] = next[1] - b;
+      nextPile += a;
+    } else if (b > a) {
+      next[0] = next[0] - a;
+      next[1] = next[1] - b + a;
+      nextPile += b;
+    } else {
+      next[0] = next[0] - a;
+      next[1] = next[1] - b;
+      nextPile += a + b;
+    }
+    return { stocks: next, pile: nextPile };
+  }
+
+  function scoreOutcomeForBaron(next) {
+    const nMin = minSubmission(next.pile);
+    const aOut = next.stocks[0] <= 0 || next.stocks[0] < nMin;
+    const bOut = next.stocks[1] <= 0 || next.stocks[1] < nMin;
+    if (aOut && bOut) return 0;
+    if (bOut) return -1000;
+    if (aOut) return 1000;
+    const diff = next.stocks[1] - next.stocks[0];
+    const riskA = next.stocks[0] < nMin + 2 ? -2 : 0;
+    const riskB = next.stocks[1] < nMin + 2 ? 2 : 0;
+    return diff * 3 + riskA + riskB;
+  }
+
+  function chooseBaronMove(current, diff) {
+    const min = minSubmission(current.pile);
+    const max = current.stocks[1];
+    if (max < min) return min;
+    const options = [];
+    for (let n = min; n <= max; n++) options.push(n);
+
+    if (diff === "easy") {
+      return options[Math.floor(Math.random() * options.length)];
+    }
+    if (diff === "normal") {
+      const weights = options.map((n) => 1 / Math.pow(1 + (n - min), 1.65));
+      const total = weights.reduce((acc, w) => acc + w, 0);
+      let r = Math.random() * total;
+      for (let i = 0; i < options.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return options[i];
+      }
+      return options[0];
+    }
+
+    // Hard: evaluate average and worst case across all legal human moves
+    const scored = options.map((n) => {
+      const outcomes = [];
+      const hMin = minSubmission(current.pile);
+      for (let h = hMin; h <= current.stocks[0]; h++) {
+        outcomes.push(scoreOutcomeForBaron(nextStocksAndPile(current.stocks, current.pile, h, n)));
+      }
+      const avg = outcomes.length ? outcomes.reduce((a, b) => a + b, 0) / outcomes.length : 0;
+      const worst = outcomes.length ? Math.min(...outcomes) : -1000;
+      return { n, score: avg * 0.72 + worst * 0.28 };
+    });
+    const bestScore = Math.max(...scored.map((s) => s.score));
+    const topPool = scored.filter((s) => s.score >= bestScore - 6).sort((a, b) => b.score - a.score).slice(0, 4);
+    const pickIdx = Math.floor(Math.random() * topPool.length);
+    return topPool[pickIdx] ? topPool[pickIdx].n : options[0];
+  }
+
+  // Game session state
+  let selectedMode = "cpu";
+  let selectedDiff = "normal";
+  let session = null;
+  let activePlayer = 0;
+  let pendingSubs = [null, null];
+  let phase = "menu"; // menu | choice | pass | thinking | reveal | end
+  let thinkTimer = null;
+  let lastSummaryText = "";
+
+  function grantChips(amount, reason) {
+    if (amount <= 0) return;
+    profile.chips += amount;
+    saveProfile();
+    showToast(`💎 +${amount} チップ獲得（${reason}）`);
+  }
+
+  function unlockAchievement(id) {
+    if (profile.achievements.includes(id)) return false;
+    const ach = ACHIEVEMENTS.find((x) => x.id === id);
+    if (!ach) return false;
+    profile.achievements.push(id);
+    profile.chips += ach.reward;
+    saveProfile();
+    showToast(`🏆 実績解除「${ach.title}」！ +${ach.reward} 💎`);
+    return true;
+  }
+
+  function checkAchievementsAfterMatch(outcome, stats) {
+    if (outcome === "win") {
+      profile.wins += 1;
+      profile.streak += 1;
+      unlockAchievement("first_win");
+      if (profile.wins >= 3) unlockAchievement("three_wins");
+      if (profile.wins >= 10) unlockAchievement("ten_wins");
+      if (stats.effectiveDiff === "hard" && (stats.mode === "cpu" || stats.mode === "survival" || stats.mode === "boss")) {
+        unlockAchievement("hard_win");
+      }
+      if (!stats.lostStockToOpponent) unlockAchievement("no_loss_stock");
+      if (!stats.hadDraw) unlockAchievement("no_draw_win");
+      if (stats.minStockA <= 2) unlockAchievement("comeback_win");
+      if (stats.mode === "survival" && stats.survivalStreak >= 3) unlockAchievement("survival_3");
+      if (stats.mode === "boss" && stats.bossIndex >= BOSS_STAGES.length - 1) unlockAchievement("boss_clear");
+    } else if (outcome === "lose") {
+      profile.losses += 1;
+      profile.streak = 0;
+    } else {
+      profile.draws += 1;
+    }
+    if (stats.maxPile >= 25) unlockAchievement("pile_25");
+    saveProfile();
+  }
+
+  function updateHeaderProfileUI() {
+    document.getElementById("chipBalance").textContent = `${profile.chips} 💎`;
+    document.getElementById("equippedTitleBadge").textContent = `称号：${profile.equippedTitle}`;
+    document.getElementById("achRateSummary").textContent =
+      `実績達成率：${profile.achievements.length} / ${ACHIEVEMENTS.length}（${Math.round((profile.achievements.length / ACHIEVEMENTS.length) * 100)}%）｜通算 ${profile.wins}勝 ${profile.losses}敗 ${profile.draws}分`;
+    document.getElementById("soundBtn").textContent = profile.soundOn ? "🔊 効果音 ON" : "🔇 効果音 OFF";
+    document.getElementById("soundBtn").setAttribute("aria-pressed", String(profile.soundOn));
+    document.getElementById("bgmBtn").textContent = profile.bgmOn ? "🎷 BGM ON" : "🎵 BGM OFF";
+    document.getElementById("bgmBtn").setAttribute("aria-pressed", String(profile.bgmOn));
+  }
+
+  function setBaronSpeech(roleText, speechText, tapCane = false) {
+    document.getElementById("baronNameRole").textContent = roleText;
+    document.getElementById("baronSpeech").textContent = speechText;
+    const box = document.getElementById("baronAvatarBox");
+    if (tapCane && box) {
+      box.classList.remove("tapping");
+      void box.offsetWidth;
+      box.classList.add("tapping");
+      playSfx("cane");
+      setTimeout(() => box.classList.remove("tapping"), 600);
+    }
+  }
+
+  function renderBlocks(containerId, count) {
+    const zone = document.getElementById(containerId);
+    if (!zone) return;
+    zone.innerHTML = "";
+    const showCount = Math.min(Math.max(0, count), 20);
+    for (let i = 0; i < showCount; i++) {
+      const piece = document.createElement("span");
+      piece.className = "block-piece";
+      zone.appendChild(piece);
+      setTimeout(() => {
+        piece.classList.add("land");
+        if (i % 4 === 0) playSfx("land");
+      }, i * 55);
+    }
+    const badge = document.createElement("span");
+    badge.className = "text-[10px] font-bold text-amber-100 bg-black/45 px-1.5 py-0.5 rounded-full tabular-nums";
+    badge.textContent = `${count}個`;
+    zone.appendChild(badge);
+  }
+
+  function renderHudAndHistory() {
+    if (!session) return;
+    const minReq = minSubmission(session.pile);
+    document.getElementById("hudTurn").textContent = String(session.turn);
+    document.getElementById("hudPile").textContent = String(session.pile);
+    document.getElementById("hudMin").textContent = String(minReq);
+    document.getElementById("hudStockA").textContent = String(session.stocks[0]);
+    document.getElementById("hudStockB").textContent = String(session.stocks[1]);
+
+    const minCard = document.getElementById("minCard");
+    const felt = document.getElementById("emeraldFelt");
+    if (minReq >= 2) {
+      minCard.classList.add("border-amber-400");
+      felt.classList.add("min-two-alert");
+    } else {
+      minCard.classList.remove("border-amber-400");
+      felt.classList.remove("min-two-alert");
+    }
+
+    const oppName = session.mode === "human"
+      ? "プレイヤーB"
+      : session.mode === "boss"
+        ? BOSS_STAGES[session.bossIndex].name
+        : "男爵";
+
+    document.getElementById("hudOppLabel").textContent = oppName;
+    document.getElementById("tableRightTag").textContent = session.mode === "human" ? "PLAYER B" : "男爵";
+    document.getElementById("revealLabelB").textContent = `${oppName}の提出`;
+
+    let badgeText = "男爵と対戦";
+    if (session.mode === "human") badgeText = "2人対戦";
+    else if (session.mode === "survival") badgeText = `サバイバル ${session.survivalStreak + 1}戦目`;
+    else if (session.mode === "boss") badgeText = `ボスラッシュ ${session.bossIndex + 1} / ${BOSS_STAGES.length}`;
+    else if (session.mode === "puzzle") badgeText = `詰め32個：${PUZZLES[session.puzzleIndex].title}`;
+    document.getElementById("stageBadge").textContent = badgeText;
+
+    const histEl = document.getElementById("historyList");
+    document.getElementById("historyCountLabel").textContent = `${session.history.length}ターン`;
+    if (!session.history.length) {
+      histEl.innerHTML = '<p class="text-stone-400">まだ履歴はありません。</p>';
+    } else {
+      histEl.innerHTML = session.history
+        .slice()
+        .reverse()
+        .map((h) =>
+          `<div class="rounded-lg bg-emerald-950/75 border border-emerald-800/70 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1">
+            <span><strong class="text-amber-300">T${h.turn}</strong> A:${h.subA} / B:${h.subB} — ${h.summary}</span>
+            <span class="text-stone-300 tabular-nums">残 A${h.stockA}・B${h.stockB}｜山${h.pile}</span>
+          </div>`
+        )
+        .join("");
+    }
+  }
+
+  function setPhaseCard(targetPhase) {
+    phase = targetPhase;
+    document.getElementById("choiceCard").classList.toggle("hidden", targetPhase !== "choice");
+    document.getElementById("passCard").classList.toggle("hidden", targetPhase !== "pass");
+    document.getElementById("thinkingCard").classList.toggle("hidden", targetPhase !== "thinking");
+    document.getElementById("revealCard").classList.toggle("hidden", targetPhase !== "reveal");
+    document.getElementById("endCard").classList.toggle("hidden", targetPhase !== "end");
+  }
+
+  function updateChoicePreview() {
+    if (!session) return;
+    const minReq = minSubmission(session.pile);
+    const maxStock = session.stocks[activePlayer];
+    const slider = document.getElementById("amountSlider");
+    const val = Math.max(minReq, Math.min(maxStock, Number(slider.value) || minReq));
+    slider.value = String(val);
+    document.getElementById("amountReadout").textContent = String(val);
+    document.getElementById("choiceConstraintText").textContent = `最低 ${minReq}個 〜 最大 ${maxStock}個`;
+    const pLabel = session.mode === "human" ? (activePlayer === 0 ? "プレイヤーA" : "プレイヤーB") : "あなた";
+    document.getElementById("choiceHeading").textContent = `${pLabel}の提出数`;
+    document.getElementById("previewAfterText").textContent =
+      `選択中：${val}個（現在の所持 ${maxStock}個・捨て山 ${session.pile}個）`;
+    document.getElementById("submitChoiceBtn").disabled = maxStock < minReq;
+  }
+
+  function enterChoiceTurn(playerIdx) {
+    activePlayer = playerIdx;
+    const minReq = minSubmission(session.pile);
+    const maxStock = session.stocks[activePlayer];
+    const slider = document.getElementById("amountSlider");
+    slider.min = String(minReq);
+    slider.max = String(Math.max(minReq, maxStock));
+    slider.value = String(Math.min(maxStock, minReq));
+    updateChoicePreview();
+    setPhaseCard("choice");
+    document.getElementById("tableCaption").textContent = "個数を選んで、テーブルへ提出しましょう。";
+  }
+
+  function beginThinkingAndReveal() {
+    if (session.mode !== "cpu" && session.mode !== "survival" && session.mode !== "boss") {
+      showRevealScreen();
+      return;
+    }
+    const effDiff = session.mode === "boss" ? BOSS_STAGES[session.bossIndex].diff : session.diff;
+    pendingSubs[1] = chooseBaronMove(session, effDiff);
+    setPhaseCard("thinking");
+    setBaronSpeech("男爵・思案中", "「ふむ……君の目元から、次の数を探っているところさ。」", false);
+    if (thinkTimer) clearTimeout(thinkTimer);
+    thinkTimer = setTimeout(() => {
+      showRevealScreen();
+    }, 520);
+  }
+
+  function showRevealScreen() {
+    if (thinkTimer) {
+      clearTimeout(thinkTimer);
+      thinkTimer = null;
+    }
+    const [a, b] = pendingSubs;
+    document.getElementById("revealValA").textContent = `${a}個`;
+    document.getElementById("revealValB").textContent = `${b}個`;
+    if (a > b) {
+      document.getElementById("revealCompareNote").textContent = "Aの提出数が多く、Bの提出分を受け取ります。";
+    } else if (b > a) {
+      document.getElementById("revealCompareNote").textContent = "Bの提出数が多く、Aの提出分を受け取ります。";
+    } else {
+      document.getElementById("revealCompareNote").textContent = "同数！両者の提出分が捨て山へ送られます。";
+    }
+    renderBlocks("stackA", a);
+    renderBlocks("stackB", b);
+    document.getElementById("tableCaption").textContent = `公開：A ${a}個 ／ B ${b}個`;
+    if (session.mode !== "human") {
+      setBaronSpeech("男爵・公開", `「${b}個を出してみたよ。さて、どう転ぶかな？」`, true);
+    }
+    setPhaseCard("reveal");
+  }
+
+  function resolveTurn() {
+    if (!session || phase !== "reveal") return;
+    const [a, b] = pendingSubs;
+    const prevA = session.stocks[0];
+    const prevB = session.stocks[1];
+    const res = nextStocksAndPile(session.stocks, session.pile, a, b);
+    const nextMin = minSubmission(res.pile);
+    const aLose = res.stocks[0] <= 0 || res.stocks[0] < nextMin;
+    const bLose = res.stocks[1] <= 0 || res.stocks[1] < nextMin;
+
+    if (res.stocks[0] < prevA - a) {
+      session.lostStockToOpponent = true;
+    }
+    if (a === b) {
+      session.hadDraw = true;
+    }
+    session.minStockA = Math.min(session.minStockA, res.stocks[0]);
+    session.maxPile = Math.max(session.maxPile, res.pile);
+
+    let summary = "同数で捨て山へ";
+    if (a > b) summary = "Aが多く提出";
+    else if (b > a) summary = "Bが多く提出";
+
+    session.history.push({
+      turn: session.turn,
+      subA: a,
+      subB: b,
+      stockA: res.stocks[0],
+      stockB: res.stocks[1],
+      pile: res.pile,
+      summary
+    });
+
+    session.stocks = res.stocks;
+    session.pile = res.pile;
+    session.turn += 1;
+    pendingSubs = [null, null];
+    renderHudAndHistory();
+
+    if (aLose || bLose) {
+      let outcome = "draw";
+      let title = "引き分け！";
+      let reason = "両者とも敗北条件を満たしたため、引き分けとなりました。";
+      if (aLose && !bLose) {
+        outcome = "lose";
+        title = session.mode === "human" ? "プレイヤーBの勝利" : "男爵の勝利";
+        reason = session.stocks[0] <= 0 ? "Aの所持数が0個になりました。" : `Aの所持数（${session.stocks[0]}個）が最低提出数（${nextMin}個）未満になりました。`;
+      } else if (bLose && !aLose) {
+        outcome = "win";
+        title = session.mode === "human" ? "プレイヤーAの勝利" : "あなたの勝利！";
+        reason = session.stocks[1] <= 0 ? "Bの所持数が0個になりました。" : `Bの所持数（${session.stocks[1]}個）が最低提出数（${nextMin}個）未満になりました。`;
+      }
+      finishMatch(outcome, title, reason);
+    } else {
+      if (session.mode === "human") {
+        enterChoiceTurn(0);
+      } else {
+        if (nextMin === 2 && session.pile - (a > b ? a : b > a ? b : a + b) < 20) {
+          setBaronSpeech("男爵・警告", "「おおっと、捨て山が20個を超えた！次からは最低2個が必要だ。」", true);
+        }
+        enterChoiceTurn(0);
+      }
+    }
+  }
+
+  function finishMatch(outcome, title, reason) {
+    setPhaseCard("end");
+    const banner = document.getElementById("endBanner");
+    banner.className = "rounded-2xl p-4 text-center border";
+    let rewardMsg = "";
+
+    if (outcome === "win") {
+      banner.classList.add("bg-emerald-900/75", "border-amber-300", "text-amber-100");
+      playSfx("win");
+      const chipGain = session.mode === "boss" ? 30 : session.mode === "survival" ? 20 : 15;
+      grantChips(chipGain, "勝利報酬");
+      rewardMsg = `獲得チップ：+${chipGain} 💎`;
+      if (session.mode === "survival") session.survivalStreak += 1;
+      setBaronSpeech("男爵・敗北を認める", "「……見事な読み合いだった。君の腕前、確かに認めたよ。」", false);
+    } else if (outcome === "lose") {
+      banner.classList.add("bg-rose-950/75", "border-rose-400/70", "text-rose-100");
+      playSfx("lose");
+      rewardMsg = "チップは減りません。再戦して勝機を掴みましょう！";
+      if (session.mode === "survival") session.survivalStreak = 0;
+      setBaronSpeech("男爵・高笑い", "「ハッハッハ！ 32個の盤面は甘くないぞ。もう一度挑むかね？」", true);
+    } else {
+      banner.classList.add("bg-amber-950/70", "border-amber-400/60", "text-amber-100");
+      playSfx("draw");
+      grantChips(5, "引き分け賞");
+      rewardMsg = "獲得チップ：+5 💎";
+      setBaronSpeech("男爵・互角の微笑", "「ふむ、痛み分けか。次こそ決着をつけようではないか。」", false);
+    }
+
+    document.getElementById("endOutcomeTitle").textContent = title;
+    document.getElementById("endOutcomeReason").textContent = `${reason}（${session.history.length}ターン・最終 残A${session.stocks[0]}/残B${session.stocks[1]}/山${session.pile}）`;
+    document.getElementById("endRewardBadge").textContent = rewardMsg;
+
+    const effDiff = session.mode === "boss" ? BOSS_STAGES[session.bossIndex].diff : session.diff;
+    checkAchievementsAfterMatch(outcome, {
+      mode: session.mode,
+      effectiveDiff: effDiff,
+      lostStockToOpponent: session.lostStockToOpponent,
+      hadDraw: session.hadDraw,
+      minStockA: session.minStockA,
+      maxPile: session.maxPile,
+      survivalStreak: session.survivalStreak,
+      bossIndex: session.bossIndex
+    });
+
+    const nextBtn = document.getElementById("nextStageOrAgainBtn");
+    if (session.mode === "boss" && outcome === "win" && session.bossIndex < BOSS_STAGES.length - 1) {
+      nextBtn.textContent = `次の男爵へ（${session.bossIndex + 2}/${BOSS_STAGES.length}）`;
+    } else if (session.mode === "survival" && outcome === "win") {
+      nextBtn.textContent = `次の連戦へ（${session.survivalStreak + 1}戦目）`;
+    } else {
+      nextBtn.textContent = "もう一度遊ぶ";
+    }
+
+    lastSummaryText =
+      `【32個ゲーム｜男爵とエメラルドテーブル】\n` +
+      `結果：${title}（${reason}）\n` +
+      `ターン数：${session.history.length}｜最終：A ${session.stocks[0]}個 / B ${session.stocks[1]}個 / 捨て山 ${session.pile}個\n` +
+      `称号：${profile.equippedTitle}｜チップ：${profile.chips}💎`;
+
+    updateHeaderProfileUI();
+  }
+
+  function startSession(opts = {}) {
+    const mode = opts.mode || selectedMode;
+    const diff = opts.diff || selectedDiff;
+    const bossIndex = Number.isInteger(opts.bossIndex) ? opts.bossIndex : 0;
+    const survivalStreak = Number.isInteger(opts.survivalStreak) ? opts.survivalStreak : 0;
+
+    session = {
+      mode,
+      diff,
+      bossIndex,
+      survivalStreak,
+      turn: 1,
+      pile: 0,
+      stocks: [16, 16],
+      history: [],
+      lostStockToOpponent: false,
+      hadDraw: false,
+      minStockA: 16,
+      maxPile: 0
+    };
+    pendingSubs = [null, null];
+    document.getElementById("setupSection").classList.add("hidden");
+    document.getElementById("gameSection").classList.remove("hidden");
+    document.getElementById("stackA").innerHTML = "";
+    document.getElementById("stackB").innerHTML = "";
+
+    if (mode === "boss") {
+      const stage = BOSS_STAGES[bossIndex];
+      setBaronSpeech(stage.name, stage.speech, true);
+    } else if (mode === "human") {
+      setBaronSpeech("エメラルドテーブル", "「2人対戦の幕開けだ。互いの選択を見極めたまえ。」", false);
+    } else {
+      const hasSecret = profile.unlockedShop.includes("quote_pack_1");
+      const opening = hasSecret
+        ? "「おや、特別な気配を感じるね。エメラルドの卓で存分に競い合おう。」"
+        : "「ふふ、エメラルドテーブルへようこそ。32個の駆け引きを楽しもうか。」";
+      setBaronSpeech("男爵・余裕の笑み", opening, true);
+    }
+
+    renderHudAndHistory();
+    enterChoiceTurn(0);
+  }
+
+  function startPuzzle(index) {
+    const p = PUZZLES[index];
+    if (!p) return;
+    session = {
+      mode: "puzzle",
+      puzzleIndex: index,
+      diff: "normal",
+      bossIndex: 0,
+      survivalStreak: 0,
+      turn: 1,
+      pile: p.pile,
+      stocks: [p.stockA, p.stockB],
+      history: [],
+      lostStockToOpponent: false,
+      hadDraw: false,
+      minStockA: p.stockA,
+      maxPile: p.pile
+    };
+    pendingSubs = [null, null];
+    document.getElementById("subModal").classList.add("hidden");
+    document.getElementById("subModal").classList.remove("flex");
+    document.getElementById("setupSection").classList.add("hidden");
+    document.getElementById("gameSection").classList.remove("hidden");
+    document.getElementById("stackA").innerHTML = "";
+    document.getElementById("stackB").innerHTML = "";
+    setBaronSpeech("男爵・出題", `「${p.title}。${p.hint}」`, true);
+    renderHudAndHistory();
+    enterChoiceTurn(0);
+  }
+
+  // Tutorial modal logic
+  let tutIndex = 0;
+  function renderTutorial() {
+    const step = TUTORIAL_STEPS[tutIndex];
+    document.getElementById("tutStepLabel").textContent = `STEP ${tutIndex + 1} / ${TUTORIAL_STEPS.length}`;
+    document.getElementById("tutHeading").textContent = step.heading;
+    document.getElementById("tutBody").textContent = step.body;
+    document.getElementById("tutArt").textContent = step.art;
+    document.getElementById("tutPrevBtn").disabled = tutIndex === 0;
+    document.getElementById("tutNextBtn").textContent = tutIndex === TUTORIAL_STEPS.length - 1 ? "完了" : "次へ";
+
+    const dots = document.getElementById("tutDots");
+    dots.innerHTML = TUTORIAL_STEPS.map((_, idx) =>
+      `<span class="h-2 rounded-full transition-all ${idx === tutIndex ? "w-5 bg-amber-300" : "w-2 bg-emerald-700"}"></span>`
+    ).join("");
+  }
+
+  function openTutorial() {
+    tutIndex = 0;
+    renderTutorial();
+    document.getElementById("tutorialModal").classList.remove("hidden");
+  }
+
+  function closeTutorial() {
+    document.getElementById("tutorialModal").classList.add("hidden");
+  }
+
+  // Sub-modals: Puzzle / Achievements / Shop
+  function openSubModal(type) {
+    const modal = document.getElementById("subModal");
+    const titleEl = document.getElementById("subModalTitle");
+    const descEl = document.getElementById("subModalDesc");
+    const bodyEl = document.getElementById("subModalBody");
+    bodyEl.innerHTML = "";
+
+    if (type === "puzzle") {
+      titleEl.textContent = `詰め32個パズル（${profile.solvedPuzzles.length} / ${PUZZLES.length} 問クリア）`;
+      descEl.textContent = "局面を読んで、そのターンにふさわしい提出数を選びましょう。クリアするとエメラルドチップを獲得できます。";
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+      PUZZLES.forEach((p, idx) => {
+        const solved = profile.solvedPuzzles.includes(idx);
+        const card = document.createElement("div");
+        card.className = "rounded-xl bg-emerald-950/80 border border-emerald-700/60 p-3 flex items-center justify-between gap-2";
+        card.innerHTML = `
+          <div>
+            <div class="font-bold text-amber-200 text-xs sm:text-sm">${solved ? "✅ " : ""}${p.title}</div>
+            <div class="text-[11px] text-stone-300 mt-0.5">A:${p.stockA} / B:${p.stockB} / 捨て山:${p.pile}（最低${minSubmission(p.pile)}）</div>
+          </div>
+          <button type="button" class="btn-gold rounded-lg px-3 py-1.5 text-xs font-extrabold shrink-0">挑戦</button>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          playSfx("click");
+          startPuzzle(idx);
+        });
+        grid.appendChild(card);
+      });
+      bodyEl.appendChild(grid);
+    } else if (type === "ach") {
+      titleEl.textContent = "実績と称号";
+      descEl.textContent = "条件を達成するとエメラルドチップが手に入ります。解放済みの称号はチップ交換所で装備できます。";
+      ACHIEVEMENTS.forEach((a) => {
+        const done = profile.achievements.includes(a.id);
+        const row = document.createElement("div");
+        row.className = `rounded-xl border p-3 flex items-center justify-between gap-2 ${done ? "bg-emerald-900/50 border-amber-400/60" : "bg-emerald-950/60 border-emerald-800/60 opacity-80"}`;
+        row.innerHTML = `
+          <div>
+            <div class="font-bold text-xs sm:text-sm ${done ? "text-amber-300" : "text-stone-200"}">${done ? "🏆 " : "🔒 "}${a.title}</div>
+            <div class="text-xs text-stone-300 mt-0.5">${done ? a.desc : `ヒント：${a.hint}`}</div>
+          </div>
+          <span class="rounded-full bg-black/35 px-2.5 py-1 text-xs font-bold text-amber-200 shrink-0">+${a.reward} 💎</span>
+        `;
+        bodyEl.appendChild(row);
+      });
+    } else if (type === "shop") {
+      titleEl.textContent = `エメラルドチップ交換所（所持：${profile.chips} 💎）`;
+      descEl.textContent = "集めたチップで称号やテーブルテーマ、男爵の特別な口癖を解放できます。";
+      SHOP_ITEMS.forEach((item) => {
+        const owned = profile.unlockedShop.includes(item.id);
+        const isEquipped = (item.kind === "title" && profile.equippedTitle === item.label) ||
+          (item.kind === "theme" && profile.theme === item.themeKey);
+        const row = document.createElement("div");
+        row.className = "rounded-xl bg-emerald-950/80 border border-emerald-700/60 p-3 flex items-center justify-between gap-3";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div class="font-bold text-xs sm:text-sm text-amber-200">${item.label}</div>
+          <div class="text-xs text-stone-300 mt-0.5">${item.desc}</div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rounded-xl px-3 py-2 text-xs font-extrabold shrink-0 ";
+
+        if (isEquipped) {
+          btn.className += "btn-sub";
+          btn.textContent = "装備中";
+          btn.disabled = true;
+        } else if (owned) {
+          btn.className += "btn-gold";
+          btn.textContent = item.kind === "quote" ? "解放済み" : "装備する";
+          btn.disabled = item.kind === "quote";
+          btn.addEventListener("click", () => {
+            playSfx("click");
+            if (item.kind === "title") {
+              profile.equippedTitle = item.label;
+            } else if (item.kind === "theme") {
+              profile.theme = item.themeKey;
+              applyTheme();
+            }
+            saveProfile();
+            updateHeaderProfileUI();
+            openSubModal("shop");
+          });
+        } else {
+          btn.className += "btn-gold";
+          btn.textContent = `${item.cost} 💎 で交換`;
+          btn.disabled = profile.chips < item.cost;
+          btn.addEventListener("click", () => {
+            if (profile.chips < item.cost) return;
+            playSfx("win");
+            profile.chips -= item.cost;
+            profile.unlockedShop.push(item.id);
+            if (item.kind === "title") profile.equippedTitle = item.label;
+            else if (item.kind === "theme") {
+              profile.theme = item.themeKey;
+              applyTheme();
+            }
+            saveProfile();
+            updateHeaderProfileUI();
+            showToast(`「${item.label}」を解放しました！`);
+            openSubModal("shop");
+          });
+        }
+
+        row.appendChild(info);
+        row.appendChild(btn);
+        bodyEl.appendChild(row);
+      });
+    }
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  // Event bindings
+  document.querySelectorAll(".mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playSfx("click");
+      selectedMode = btn.dataset.mode;
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        const active = b.dataset.mode === selectedMode;
+        b.classList.toggle("btn-gold", active);
+        b.classList.toggle("btn-sub", !active);
+        const sub = b.querySelector("div:last-child");
+        if (sub) sub.classList.toggle("text-stone-300", !active);
+      });
+      const infoMap = {
+        cpu: "エメラルドテーブルで男爵と一騎打ち。合計32個のブロックを巡る読み合いです。",
+        human: "同じ端末でプレイヤーAとプレイヤーBが順番に提出数を入力します。",
+        survival: "連勝を重ねてチップと実績を狙うサバイバルモード。負けると連勝がリセットされます。",
+        boss: "4人の異なる男爵と連続対決するボスラッシュ！最後まで勝ち抜いて実績を解除しましょう。"
+      };
+      document.getElementById("modeSubInfo").textContent = infoMap[selectedMode] || "";
+      document.getElementById("difficultyBlock").classList.toggle("hidden", selectedMode === "human" || selectedMode === "boss");
+    });
+  });
+
+  document.querySelectorAll(".diff-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playSfx("click");
+      selectedDiff = btn.dataset.diff;
+      document.querySelectorAll(".diff-btn").forEach((b) => {
+        const active = b.dataset.diff === selectedDiff;
+        b.classList.toggle("btn-gold", active);
+        b.classList.toggle("btn-sub", !active);
+      });
+      const noteMap = {
+        easy: "初級：可能な提出数から気まぐれに選びます。",
+        normal: "中級：最低提出数を中心に、時折大きめの数も選びます。",
+        hard: "上級：相手の取り得る手や危険度を分析して有力手を選びます。"
+      };
+      document.getElementById("difficultyNote").textContent = noteMap[selectedDiff] || "";
+    });
+  });
+
+  document.getElementById("startBtn").addEventListener("click", () => {
+    ensureAudio();
+    startBgm();
+    playSfx("click");
+    startSession({ mode: selectedMode, diff: selectedDiff });
+  });
+
+  document.getElementById("amountSlider").addEventListener("input", updateChoicePreview);
+  document.getElementById("stepMinusBtn").addEventListener("click", () => {
+    playSfx("click");
+    const slider = document.getElementById("amountSlider");
+    slider.value = String(Math.max(Number(slider.min), Number(slider.value) - 1));
+    updateChoicePreview();
+  });
+  document.getElementById("stepPlusBtn").addEventListener("click", () => {
+    playSfx("click");
+    const slider = document.getElementById("amountSlider");
+    slider.value = String(Math.min(Number(slider.max), Number(slider.value) + 1));
+    updateChoicePreview();
+  });
+  document.getElementById("presetMinBtn").addEventListener("click", () => {
+    playSfx("click");
+    const slider = document.getElementById("amountSlider");
+    slider.value = slider.min;
+    updateChoicePreview();
+  });
+  document.getElementById("presetHalfBtn").addEventListener("click", () => {
+    playSfx("click");
+    const slider = document.getElementById("amountSlider");
+    const mid = Math.round((Number(slider.min) + Number(slider.max)) / 2);
+    slider.value = String(mid);
+    updateChoicePreview();
+  });
+  document.getElementById("presetMaxBtn").addEventListener("click", () => {
+    playSfx("click");
+    const slider = document.getElementById("amountSlider");
+    slider.value = slider.max;
+    updateChoicePreview();
+  });
+
+  document.getElementById("submitChoiceBtn").addEventListener("click", () => {
+    if (!session || phase !== "choice") return;
+    playSfx("click");
+    const chosen = Number(document.getElementById("amountSlider").value);
+    pendingSubs[activePlayer] = chosen;
+
+    if (session.mode === "puzzle") {
+      const p = PUZZLES[session.puzzleIndex];
+      const isGood = chosen >= p.bestMin && chosen <= p.bestMax;
+      if (isGood && !profile.solvedPuzzles.includes(session.puzzleIndex)) {
+        profile.solvedPuzzles.push(session.puzzleIndex);
+        saveProfile();
+        grantChips(10, `${p.title} クリア`);
+        if (profile.solvedPuzzles.length >= 5) unlockAchievement("puzzle_5");
+        if (profile.solvedPuzzles.length >= PUZZLES.length) unlockAchievement("puzzle_all");
+        updateHeaderProfileUI();
+      }
+      pendingSubs[1] = chooseBaronMove(session, "normal");
+      showRevealScreen();
+      setBaronSpeech(
+        isGood ? "男爵・感心" : "男爵・助言",
+        isGood ? `「見事な選択だ！ ${p.explain}」` : `「ふむ、別の視点もあるぞ。${p.explain}」`,
+        true
+      );
+      return;
+    }
+
+    if (session.mode === "human") {
+      if (activePlayer === 0) {
+        document.getElementById("passHeading").textContent = "プレイヤーBに端末を渡してください";
+        setPhaseCard("pass");
+      } else {
+        showRevealScreen();
+      }
+    } else {
+      beginThinkingAndReveal();
+    }
+  });
+
+  document.getElementById("passNextBtn").addEventListener("click", () => {
+    playSfx("click");
+    enterChoiceTurn(1);
+  });
+
+  document.getElementById("skipThinkingBtn").addEventListener("click", () => {
+    playSfx("click");
+    showRevealScreen();
+  });
+
+  document.getElementById("resolveTurnBtn").addEventListener("click", () => {
+    playSfx("click");
+    resolveTurn();
+  });
+
+  document.getElementById("nextStageOrAgainBtn").addEventListener("click", () => {
+    playSfx("click");
+    if (!session) return;
+    if (session.mode === "puzzle") {
+      const nextIdx = (session.puzzleIndex + 1) % PUZZLES.length;
+      startPuzzle(nextIdx);
+      return;
+    }
+    const lastOutcomeText = document.getElementById("endOutcomeTitle").textContent || "";
+    const won = lastOutcomeText.includes("勝利");
+    if (session.mode === "boss" && won && session.bossIndex < BOSS_STAGES.length - 1) {
+      startSession({ mode: "boss", bossIndex: session.bossIndex + 1 });
+    } else if (session.mode === "survival" && won) {
+      startSession({ mode: "survival", diff: session.diff, survivalStreak: session.survivalStreak });
+    } else {
+      startSession({ mode: session.mode, diff: session.diff, bossIndex: 0, survivalStreak: 0 });
+    }
+  });
+
+  document.getElementById("copyResultBtn").addEventListener("click", () => {
+    playSfx("click");
+    if (!lastSummaryText) return;
+    let copied = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = lastSummaryText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (_) {}
+    showToast(copied ? "📋 結果テキストをコピーしました！" : "コピーに失敗しました。");
+  });
+
+  document.getElementById("backMenuBtn").addEventListener("click", () => {
+    playSfx("click");
+    if (thinkTimer) clearTimeout(thinkTimer);
+    phase = "menu";
+    document.getElementById("gameSection").classList.add("hidden");
+    document.getElementById("setupSection").classList.remove("hidden");
+    updateHeaderProfileUI();
+  });
+
+  document.getElementById("openGuideBtn").addEventListener("click", () => {
+    ensureAudio();
+    playSfx("click");
+    openTutorial();
+  });
+  document.getElementById("tutPrevBtn").addEventListener("click", () => {
+    playSfx("click");
+    if (tutIndex > 0) {
+      tutIndex--;
+      renderTutorial();
+    }
+  });
+  document.getElementById("tutNextBtn").addEventListener("click", () => {
+    ensureAudio();
+    startBgm();
+    playSfx("click");
+    if (tutIndex < TUTORIAL_STEPS.length - 1) {
+      tutIndex++;
+      renderTutorial();
+    } else {
+      closeTutorial();
+    }
+  });
+  document.getElementById("tutSkipBtn").addEventListener("click", () => {
+    playSfx("click");
+    closeTutorial();
+  });
+
+  document.getElementById("openPuzzleBtn").addEventListener("click", () => {
+    playSfx("click");
+    openSubModal("puzzle");
+  });
+  document.getElementById("openAchBtn").addEventListener("click", () => {
+    playSfx("click");
+    openSubModal("ach");
+  });
+  document.getElementById("openShopBtn").addEventListener("click", () => {
+    playSfx("click");
+    openSubModal("shop");
+  });
+  document.getElementById("closeSubModal").addEventListener("click", () => {
+    playSfx("click");
+    const m = document.getElementById("subModal");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  });
+
+  document.getElementById("soundBtn").addEventListener("click", () => {
+    profile.soundOn = !profile.soundOn;
+    if (profile.soundOn) {
+      ensureAudio();
+      playSfx("click");
+    }
+    saveProfile();
+    updateHeaderProfileUI();
+  });
+
+  document.getElementById("bgmBtn").addEventListener("click", () => {
+    profile.bgmOn = !profile.bgmOn;
+    if (profile.bgmOn) {
+      ensureAudio();
+      startBgm();
+      playSfx("click");
+    } else {
+      stopBgm();
+    }
+    saveProfile();
+    updateHeaderProfileUI();
+  });
+
+  // Keyboard shortcuts: Left/Right arrows, 1-9/0 quick input, Enter to submit, Space to advance
+  window.addEventListener("keydown", (e) => {
+    if (!document.getElementById("tutorialModal").classList.contains("hidden")) {
+      if (e.key === "Escape") {
+        closeTutorial();
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        document.getElementById("tutNextBtn").click();
+      }
+      return;
+    }
+
+    const subModal = document.getElementById("subModal");
+    if (!subModal.classList.contains("hidden")) {
+      if (e.key === "Escape") {
+        subModal.classList.add("hidden");
+        subModal.classList.remove("flex");
+      }
+      return;
+    }
+
+    if (phase === "choice") {
+      const slider = document.getElementById("amountSlider");
+      const minV = Number(slider.min);
+      const maxV = Number(slider.max);
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        slider.value = String(Math.max(minV, Number(slider.value) - 1));
+        updateChoicePreview();
+        playSfx("click");
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        slider.value = String(Math.min(maxV, Number(slider.value) + 1));
+        updateChoicePreview();
+        playSfx("click");
+      } else if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        const num = e.key === "0" ? 10 : Number(e.key);
+        if (num >= minV && num <= maxV) {
+          slider.value = String(num);
+          updateChoicePreview();
+          playSfx("click");
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("submitChoiceBtn").click();
+      }
+    } else if (phase === "pass" && (e.key === " " || e.key === "Enter")) {
+      e.preventDefault();
+      document.getElementById("passNextBtn").click();
+    } else if (phase === "reveal" && (e.key === " " || e.key === "Enter")) {
+      e.preventDefault();
+      document.getElementById("resolveTurnBtn").click();
+    }
+  });
+
+  // Initial render
+  applyTheme();
+  updateHeaderProfileUI();
+  renderTutorial();
+})();
+</script>
+</body>
+</html>
